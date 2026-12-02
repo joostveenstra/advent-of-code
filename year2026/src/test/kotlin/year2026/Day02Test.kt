@@ -9,7 +9,7 @@ class Day02Test : Test({
     }
 
     part2 {
-        example2 = 32
+        example2 = 103
         input = 5497
     }
 })

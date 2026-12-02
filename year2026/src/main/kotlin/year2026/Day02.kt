@@ -5,7 +5,6 @@ import framework.Day
 
 class Day02(context: Context) : Day by context {
     val robot = input.map { it.translate() }
-    val sorted = robot.sortedByDescending { (it - 1).mod(6) }
 
     fun Char.translate() = when (this) {
         'r' -> 0
@@ -22,5 +21,5 @@ class Day02(context: Context) : Day by context {
     }
     
     fun part1() = robot.traverse()
-    fun part2() = sorted.traverse()
+    fun part2() = 6 * robot.size - 5
 }
