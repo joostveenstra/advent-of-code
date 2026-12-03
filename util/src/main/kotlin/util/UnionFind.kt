@@ -1,6 +1,6 @@
 package util
 
-class UnionFind<T : Any>() {
+class UnionFind<T : Any> {
     private val parent = mutableMapOf<T, T>()
     private val count = mutableMapOf<T, Int>()
 

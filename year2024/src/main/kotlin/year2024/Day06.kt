@@ -32,10 +32,7 @@ class Day06(context: Context) : Day by context {
             val next = position + direction
             return when {
                 next !in this -> false
-                next == obstacle || getOrNull(next) == '#' ->
-                    if (!seen.add(position to direction)) true
-                    else step(position, direction.turnRight())
-
+                next == obstacle || getOrNull(next) == '#' -> !seen.add(position to direction) || step(position, direction.turnRight())
                 else -> step(next, direction)
             }
         }

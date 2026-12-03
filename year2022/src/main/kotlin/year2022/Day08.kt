@@ -9,7 +9,7 @@ class Day08(context: Context) : Day by context {
 
     fun Point.canLookOutside(direction: Point, height: Int): Boolean {
         val next = this + direction
-        return grid.getOrNull(next)?.let { if (it < height) next.canLookOutside(direction, height) else false } ?: true
+        return grid.getOrNull(next)?.let { it < height && next.canLookOutside(direction, height) } ?: true
     }
 
     fun Point.viewingDistance(direction: Point, height: Int): Int {
