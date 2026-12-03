@@ -23,7 +23,7 @@ class Day24(context: Context) : Day by context {
 
     fun HailStone.asVector() = Vector(x, y, z) to Vector(vx, vy, vz)
 
-    fun part1() = hailstones.pairs().count { (a, b) ->
+    fun part1() = hailstones.pairs().count { [a, b] ->
         val determinant = a.vy * b.vx - a.vx * b.vy
         if (determinant == 0L) false else {
             val t = (b.vx * (b.y - a.y) - b.vy * (b.x - a.x)).toDouble() / determinant
@@ -37,9 +37,9 @@ class Day24(context: Context) : Day by context {
     }
 
     fun part2() = run {
-        val (p0, v0) = hailstones[0].asVector()
-        val (p1, v1) = hailstones[1].asVector().let { (p, v) -> p - p0 to v - v0 }
-        val (p2, v2) = hailstones[2].asVector().let { (p, v) -> p - p0 to v - v0 }
+        val [p0, v0] = hailstones[0].asVector()
+        val [p1, v1] = hailstones[1].asVector().let { [p, v] -> p - p0 to v - v0 }
+        val [p2, v2] = hailstones[2].asVector().let { [p, v] -> p - p0 to v - v0 }
 
         val q = v1 cross p1
         val r = v2 cross p2

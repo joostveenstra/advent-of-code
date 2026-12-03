@@ -17,7 +17,7 @@ class Day15(context: Context) : Day by context {
     }
 
     val sensors = lines.map { line ->
-        line.allIntsSigned().toList().let { (xSensor, ySensor, xBeacon, yBeacon) ->
+        line.allIntsSigned().toList().let { [xSensor, ySensor, xBeacon, yBeacon] ->
             val sensor = Point(xSensor, ySensor)
             val beacon = Point(xBeacon, yBeacon)
             Sensor(sensor, beacon, sensor manhattan beacon)
@@ -34,7 +34,7 @@ class Day15(context: Context) : Day by context {
     fun part2(): Long {
         val caveSize = if (isExample) 20 else 4_000_000
         return (0..caveSize).firstNotNullOf { y ->
-            sensors.getCoverageRangesAtRow(y).takeIf { it.size > 1 }?.let { (first, second) ->
+            sensors.getCoverageRangesAtRow(y).takeIf { it.size > 1 }?.let { [first, second] ->
                 val x = minOf(first.last, second.last) + 1
                 4_000_000L * x + y
             }

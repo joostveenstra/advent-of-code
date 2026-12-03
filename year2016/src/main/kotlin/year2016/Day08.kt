@@ -15,7 +15,7 @@ class Day08(context: Context) : Day by context {
 
     val screen = if (isExample) Screen(7, 3) else Screen(50, 6)
     val operations = lines.map { line ->
-        val (a, b) = line.allInts().toList()
+        val [a, b] = line.allInts().toList()
         when {
             "rect" in line -> Rect(a, b)
             "row" in line -> Row(a, b)

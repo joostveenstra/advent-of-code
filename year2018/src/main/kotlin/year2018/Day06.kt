@@ -16,7 +16,7 @@ class Day06(context: Context) : Day by context {
 
         return points
             .mapNotNull { point ->
-                val (first, second) = coordinates.sortedBy { it manhattan point }
+                val [first, second] = coordinates.sortedBy { it manhattan point }
                 val closest = first manhattan point < second manhattan point
                 if (closest) first to point else null
             }

@@ -7,7 +7,7 @@ import util.pairs
 class Day23(context: Context) : Day by context {
     val nodes = lines
         .map { it.split("-") }
-        .flatMap { (from, to) -> listOf(from to to, to to from) }
+        .flatMap { [from, to] -> listOf(from to to, to to from) }
         .groupBy({ it.first }, { it.second })
         .mapValues { it.value.toSet() }
 
@@ -15,13 +15,13 @@ class Day23(context: Context) : Day by context {
         val seen = mutableSetOf<String>()
         nodes.keys.filter { it.startsWith('t') }.sumOf { node ->
             seen.add(node)
-            nodes.getValue(node).pairs().count { (a, b) -> a !in seen && b !in seen && b in nodes.getValue(a) }
+            nodes.getValue(node).pairs().count { [a, b] -> a !in seen && b !in seen && b in nodes.getValue(a) }
         }
     }
 
     fun part2() = run {
         val seen = mutableSetOf<String>()
-        nodes.mapNotNull { (node, neighbours) ->
+        nodes.mapNotNull { [node, neighbours] ->
             if (node !in seen) {
                 val clique = mutableListOf(node)
                 neighbours.forEach { n ->

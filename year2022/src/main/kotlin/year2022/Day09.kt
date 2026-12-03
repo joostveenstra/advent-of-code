@@ -10,7 +10,7 @@ import kotlin.math.sign
 
 class Day09(context: Context) : Day by context {
     val moves = lines.flatMap {
-        it.split(' ').let { (direction, steps) ->
+        it.split(' ').let { [direction, steps] ->
             List(steps.toInt()) { direction.first().toDirection() }
         }
     }

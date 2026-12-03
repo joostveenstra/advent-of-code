@@ -20,7 +20,7 @@ class Day19(context: Context) : Day by context {
     val workflows = lines.takeWhile { it.isNotEmpty() }.associate { line ->
         val tokens = line.split('{', ':', ',', '}')
         val key = tokens.first()
-        val rules = tokens.drop(1).chunked(2).map { (left, right) ->
+        val rules = tokens.drop(1).chunked(2).map { [left, right] ->
             if (right.isEmpty()) {
                 Send(left)
             } else {
@@ -36,7 +36,7 @@ class Day19(context: Context) : Day by context {
     }
     val parts = lines.dropWhile { it.isNotEmpty() }.drop(1).map { line ->
         line.substring(1, line.length - 1).split(',').associate { category ->
-            val (key, value) = category.split('=')
+            val [key, value] = category.split('=')
             key.first() to value.toInt()
         }
     }
@@ -61,7 +61,7 @@ class Day19(context: Context) : Day by context {
     fun Map<Char, IntRange>.apply(rule: Condition): Pair<Map<Char, IntRange>, Map<Char, IntRange>> {
         val category = rule.category
         val range = getValue(category)
-        val (accepted, rejected) = when (rule) {
+        val [accepted, rejected] = when (rule) {
             is Less -> range.first..<rule.value to rule.value..range.last
             is Greater -> rule.value + 1..range.last to range.first..rule.value
         }
@@ -71,11 +71,11 @@ class Day19(context: Context) : Day by context {
     fun Map<Char, IntRange>.accept(key: String): Long = when (key) {
         "A" -> values.map { it.last - it.first + 1L }.reduce(Long::times)
         "R" -> 0
-        else -> workflows.getValue(key).fold(this to 0L) { (parts, acc), rule ->
+        else -> workflows.getValue(key).fold(this to 0L) { [parts, acc], rule ->
             when (rule) {
                 is Send -> parts to acc + parts.accept(rule.next)
                 is Condition -> {
-                    val (accepted, rejected) = parts.apply(rule)
+                    val [accepted, rejected] = parts.apply(rule)
                     rejected to acc + accepted.accept(rule.next)
                 }
             }

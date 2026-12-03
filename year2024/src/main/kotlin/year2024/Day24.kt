@@ -33,7 +33,7 @@ class Day24(context: Context) : Day by context {
         .filterKeys { it.startsWith("z") }
         .entries
         .sortedByDescending { it.key }
-        .fold(0L) { output, (_, bit) -> (output shl 1) or bit.toLong() }
+        .fold(0L) { output, [_, bit] -> (output shl 1) or bit.toLong() }
 
 
     val output = gates.flatMap { (left, op, right) -> listOf(left to op, right to op) }.toSet()

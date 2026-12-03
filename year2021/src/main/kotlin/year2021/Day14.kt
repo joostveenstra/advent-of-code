@@ -11,7 +11,7 @@ class Day14(context: Context) : Day by context {
     val elements = template.frequencies().mapValues { it.value.toLong() }
     val pairs = template.zipWithNext().frequencies().mapValues { it.value.toLong() }
     val rules = lines.drop(2).map { l ->
-        val (a, b, c) = l.filter { it.isUpperCase() }.toList()
+        val [a, b, c] = l.filter { it.isUpperCase() }.toList()
         Rule(a to b, a to c, c to b, c)
     }
 

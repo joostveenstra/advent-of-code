@@ -8,7 +8,7 @@ class Day09(context: Context) : Day by context {
     data class Node(val value: Int, var previous: Node?, var next: Node?)
 
     fun String.play(multiplier: Int): Long {
-        val (players, lastMarble) = allInts().toList()
+        val [players, lastMarble] = allInts().toList()
         val last = lastMarble * multiplier
         val scores = LongArray(players) { 0 }
         val start = Node(0, null, null).apply {

@@ -39,7 +39,7 @@ class Day17(context: Context) : Day by context {
             }
         }
 
-        queue.drain { (crucible) ->
+        queue.drain { [crucible] ->
             if (crucible.position == end) return visited.getValue(crucible)
             crucible.orientation.orthogonal().forEach { direction ->
                 crucible.move(1, direction, visited.getValue(crucible))

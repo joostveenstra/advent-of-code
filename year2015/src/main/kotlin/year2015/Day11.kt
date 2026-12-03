@@ -19,9 +19,9 @@ class Day11(context: Context) : Day by context {
     }
 
     fun String.check(): Boolean =
-        asIterable().windowed(3).any { (a, b, c) -> b - a == 1 && c - b == 1 }
+        asIterable().windowed(3).any { [a, b, c] -> b - a == 1 && c - b == 1 }
                 && none { it == 'i' || it == 'o' || it == 'l' }
-                && asIterable().zipWithNext().filter { (a, b) -> a == b }.toSet().size >= 2
+                && asIterable().zipWithNext().filter { [a, b] -> a == b }.toSet().size >= 2
 
     fun String.next() = generateSequence(this) { it.increment() }.drop(1).first { it.check() }
 

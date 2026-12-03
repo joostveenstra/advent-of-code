@@ -16,6 +16,6 @@ class Day05(context: Context) : Day by context {
     }
     val withSorted = updates.map { it to it.sortedWith(order) }
 
-    fun part1() = withSorted.filter { (update, sorted) -> update == sorted }.sumOf { it.second.midpoint().toInt() }
-    fun part2() = withSorted.filter { (update, sorted) -> update != sorted }.sumOf { it.second.midpoint().toInt() }
+    fun part1() = withSorted.filter { [update, sorted] -> update == sorted }.sumOf { it.second.midpoint().toInt() }
+    fun part2() = withSorted.filter { [update, sorted] -> update != sorted }.sumOf { it.second.midpoint().toInt() }
 }

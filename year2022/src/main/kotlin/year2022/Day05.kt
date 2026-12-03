@@ -8,7 +8,7 @@ class Day05(context: Context) : Day by context {
     data class Procedure(val amount: Int, val from: Int, val to: Int)
 
     fun parse(input: String): Pair<List<Deque<Char>>, List<Procedure>> {
-        val (stacks, procedures) = input.split(EMPTY_LINE).map { it.lines() }
+        val [stacks, procedures] = input.split(EMPTY_LINE).map { it.lines() }
         return parseStacks(stacks) to parseProcedures(procedures)
     }
 
@@ -20,12 +20,12 @@ class Day05(context: Context) : Day by context {
     }
 
     fun parseProcedures(input: List<String>) = input.map { line ->
-        val (amount, from, to) = line.allInts().toList()
+        val [amount, from, to] = line.allInts().toList()
         Procedure(amount, from - 1, to - 1)
     }
 
     fun moveCrates(input: String, reversed: Boolean): String {
-        val (stacks, procedures) = parse(input)
+        val [stacks, procedures] = parse(input)
         procedures.forEach { (amount, from, to) ->
             val cratesToMove = (1..amount).map { stacks[from].pop() }
             stacks[to].addAll(0, if (reversed) cratesToMove.asReversed() else cratesToMove)

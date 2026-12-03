@@ -13,9 +13,9 @@ class Day07(context: Context) : Day by context {
     data class RightShift(val op: String, val amount: Int) : Gate
 
     fun List<String>.toGate() = when (size) {
-        3 -> let { (op) -> Wire(op) }
-        4 -> let { (_, op) -> Not(op) }
-        else -> let { (left, op, right) ->
+        3 -> let { [op] -> Wire(op) }
+        4 -> let { [_, op] -> Not(op) }
+        else -> let { [left, op, right] ->
             when (op) {
                 "AND" -> And(left, right)
                 "OR" -> Or(left, right)

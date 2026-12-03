@@ -9,7 +9,7 @@ class Day09(context: Context) : Day by context {
 
     fun String.decompress(version: Int, size: Long = 0): Long =
         if (isEmpty()) size else match(regex)
-            ?.let { (amount, repeat, rest) ->
+            ?.let { [amount, repeat, rest] ->
                 val count = if (version == 1) amount.toLong() else rest.take(amount.toInt()).decompress(version)
                 rest.drop(amount.toInt()).decompress(version, size + repeat.toLong() * count)
             }

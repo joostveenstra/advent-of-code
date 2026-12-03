@@ -47,7 +47,7 @@ fun Orientation.turn() = if (this == HORIZONTAL) VERTICAL else HORIZONTAL
 
 data class Point(val x: Int, val y: Int)
 
-fun String.toPoint() = split(",\\s*".toRegex()).map(String::toInt).let { (x, y) -> Point(x, y) }
+fun String.toPoint() = split(",\\s*".toRegex()).map(String::toInt).let { [x, y] -> Point(x, y) }
 
 operator fun Point.plus(other: Point) = Point(x + other.x, y + other.y)
 operator fun Point.minus(other: Point) = Point(x - other.x, y - other.y)
@@ -103,7 +103,7 @@ fun List<Line>.connect() = flatMap { it.allPoints().dropLast(1) } + last().b
 
 data class Point3D(val x: Int, val y: Int, val z: Int)
 
-fun String.toPoint3D() = split(",\\s*".toRegex()).map(String::toInt).let { (x, y, z) -> Point3D(x, y, z) }
+fun String.toPoint3D() = split(",\\s*".toRegex()).map(String::toInt).let { [x, y, z] -> Point3D(x, y, z) }
 
 operator fun Point3D.plus(other: Point3D): Point3D = Point3D(x + other.x, y + other.y, z + other.z)
 

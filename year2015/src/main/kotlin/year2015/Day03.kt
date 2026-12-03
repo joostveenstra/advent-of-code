@@ -14,7 +14,7 @@ class Day03(context: Context) : Day by context {
 
     fun part1() = directions.deliver().toSet().size
     fun part2() = run {
-        val (santa, robot) = directions.withIndex().partition { it.index % 2 == 0 }.let { (left, right) ->
+        val [santa, robot] = directions.withIndex().partition { it.index % 2 == 0 }.let { [left, right] ->
             left.map { it.value } to right.map { it.value }
         }
         (santa.deliver() + robot.deliver()).toSet().size

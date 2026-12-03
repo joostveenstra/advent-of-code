@@ -27,7 +27,7 @@ class Day07(context: Context) : Day by context {
             }
         }
 
-        return equations.filter { (lhs, terms) -> terms.isEqualTo(lhs) }.sumOf { it.first }
+        return equations.filter { [lhs, terms] -> terms.isEqualTo(lhs) }.sumOf { it.first }
     }
 
     fun part1() = calibrate(false)

@@ -21,8 +21,8 @@ class Day23(context: Context) : Day by context {
 
     fun Elf.propose(elves: Set<Elf>, directions: List<Direction>): Elf? {
         val neighboursExist = allNeighbours.map { it in elves }
-        val (e, s, w, n, se, sw, nw, ne) = neighboursExist
-        val (north, south, west) = order
+        val [e, s, w, n, se, sw, nw, ne] = neighboursExist
+        val [north, south, west] = order
 
         return if (neighboursExist.any { it })
             directions.find {
@@ -40,7 +40,7 @@ class Day23(context: Context) : Day by context {
         val (elves, directions) = state
         val proposals = elves.associateWith { it.propose(elves, directions) }
         val occurrences = proposals.values.frequencies()
-        val next = proposals.map { (elf, proposal) ->
+        val next = proposals.map { [elf, proposal] ->
             proposal?.let { if (occurrences[it] == 1) it else elf } ?: elf
         }.toSet()
 

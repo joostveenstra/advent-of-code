@@ -25,7 +25,7 @@ class Day13(context: Context) : Day by context {
         val queue = priorityQueueOf(start to 0) { it.second }
         val visited = mutableSetOf(start)
 
-        queue.drain { (point, cost) ->
+        queue.drain { [point, cost] ->
             if (point == goal) return cost
             point.validNeighbours(favorite).forEach { next ->
                 if (visited.add(next)) queue.add(next to cost + 1)
@@ -39,7 +39,7 @@ class Day13(context: Context) : Day by context {
         val queue = priorityQueueOf(start to 0) { it.second }
         val visited = mutableSetOf(start)
 
-        queue.drain { (point, cost) ->
+        queue.drain { [point, cost] ->
             if (cost < steps) {
                 point.validNeighbours(favorite).forEach { next ->
                     if (visited.add(next)) queue.add(next to cost + 1)

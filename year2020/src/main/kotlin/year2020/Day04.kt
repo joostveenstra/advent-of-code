@@ -7,7 +7,7 @@ import util.EMPTY_LINE
 class Day04(context: Context) : Day by context {
     val hclRegex = "#[0-9a-f]{6}".toRegex()
     val passports = input.split(EMPTY_LINE).map { p ->
-        p.split(":|\\s+".toRegex()).chunked(2).filter { (key) -> key != "cid" }
+        p.split(":|\\s+".toRegex()).chunked(2).filter { [key] -> key != "cid" }
     }
 
     fun String.inRange(r: IntRange) = toInt() in r
@@ -30,5 +30,5 @@ class Day04(context: Context) : Day by context {
     }
 
     fun part1() = passports.count { it.size == 7 }
-    fun part2() = passports.count { it.size == 7 && it.all { (key, value) -> validateField(key, value) } }
+    fun part2() = passports.count { it.size == 7 && it.all { [key, value] -> validateField(key, value) } }
 }

@@ -16,7 +16,7 @@ class Day11(context: Context) : Day by context {
         Point(x, y)
     }
 
-    fun List<Point>.sumOfDistances() = pairs().sumOf { (a, b) -> (a manhattan b).toLong() }
+    fun List<Point>.sumOfDistances() = pairs().sumOf { [a, b] -> (a manhattan b).toLong() }
 
     fun part1() = galaxies(2).sumOfDistances()
     fun part2() = galaxies(1000000).sumOfDistances()

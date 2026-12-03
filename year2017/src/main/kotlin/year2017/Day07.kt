@@ -8,7 +8,7 @@ class Day07(context: Context) : Day by context {
 
     val tower = run {
         val regex = "[(), ]+".toRegex()
-        val weights = lines.associate { line -> line.split(regex).let { (name, weight) -> name to weight.toInt() } }
+        val weights = lines.associate { line -> line.split(regex).let { [name, weight] -> name to weight.toInt() } }
         val edges = lines.associate { line -> line.split(regex).let { it.first() to it.drop(3) } }
 
         fun buildTower(name: String): Program {
@@ -26,9 +26,9 @@ class Day07(context: Context) : Day by context {
 
     fun Program.findUnbalancedWeight(): Int = children.find { it.unbalanced }
         ?.findUnbalancedWeight()
-        ?: children.partition { it.total == children.first().total }.let { (left, right) ->
-            val (l) = left
-            val (r) = right
+        ?: children.partition { it.total == children.first().total }.let { [left, right] ->
+            val [l] = left
+            val [r] = right
             if (left.size == 1) l.weight + r.total - l.total else r.weight + l.total - r.total
         }
 

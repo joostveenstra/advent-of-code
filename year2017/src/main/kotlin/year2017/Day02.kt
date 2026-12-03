@@ -10,7 +10,7 @@ class Day02(context: Context) : Day by context {
 
     fun part1() = numbers.sumOf { it.max() - it.min() }
     fun part2() = numbers.sumOf { row ->
-        row.pairs().firstNotNullOf { (a, b) ->
+        row.pairs().firstNotNullOf { [a, b] ->
             val max = maxOf(a, b)
             val min = minOf(a, b)
             if (max % min == 0) max / min else null

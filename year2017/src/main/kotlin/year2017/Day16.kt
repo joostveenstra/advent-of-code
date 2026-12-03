@@ -13,10 +13,10 @@ class Day16(context: Context) : Day by context {
     val moves = input.split(',')
 
     fun List<String>.dance(initial: String) = fold(initial) { programs, move ->
-        move.match(spin)?.let { (a) ->
+        move.match(spin)?.let { [a] ->
             val x = a.toInt()
             programs.takeLast(x) + programs.dropLast(x)
-        } ?: move.match(exchange)?.let { (a, b) ->
+        } ?: move.match(exchange)?.let { [a, b] ->
             val x = a.toInt()
             val y = b.toInt()
             programs.mapIndexed { index, p ->
@@ -26,7 +26,7 @@ class Day16(context: Context) : Day by context {
                     else -> p
                 }
             }.joinToString("")
-        } ?: move.match(partner)?.let { (a, b) ->
+        } ?: move.match(partner)?.let { [a, b] ->
             val x = programs.indexOf(a)
             val y = programs.indexOf(b)
             programs.mapIndexed { index, p ->

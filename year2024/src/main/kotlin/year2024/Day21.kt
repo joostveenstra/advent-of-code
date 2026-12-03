@@ -14,10 +14,10 @@ class Day21(context: Context) : Day by context {
 
     fun Map<Point, Char>.paths() = keys
         .flatMap { from -> keys.map { to -> from to to } }
-        .associate { (from, to) -> (this[from] to this[to]) to shortestPath(from, to) }
+        .associate { [from, to] -> (this[from] to this[to]) to shortestPath(from, to) }
 
     fun Map<Point, Char>.shortestPath(from: Point, to: Point): String {
-        val (dx, dy) = to - from
+        val [dx, dy] = to - from
         val horizontal = if (dx > 0) ">".repeat(dx) else "<".repeat(-dx)
         val vertical = if (dy > 0) "v".repeat(dy) else "^".repeat(-dy)
         return if (dx > 0 && this[Point(from.x, to.y)] != ' ' || dx < 0 && this[Point(to.x, from.y)] == ' ') {

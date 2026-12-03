@@ -40,8 +40,8 @@ class Day13(context: Context) : Day by context {
                 if (cart.active) {
                     val next = cart.step()
                     carts.withIndex()
-                        .find { (_, other) -> other.active && other.position == next.position }
-                        ?.let { (j, other) ->
+                        .find { [_, other] -> other.active && other.position == next.position }
+                        ?.let { [j, other] ->
                             yield(next.position)
                             carts[i] = next.copy(active = false)
                             carts[j] = other.copy(active = false)

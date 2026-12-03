@@ -7,7 +7,7 @@ import kotlin.math.absoluteValue
 
 class Day18(context: Context) : Day by context {
     val plans = lines.map { line ->
-        val (a, b, c) = line.split(' ')
+        val [a, b, c] = line.split(' ')
         val first = a.first().toDirection() to b.toInt()
         val direction = dCardinal[c[7].digitToInt()]
         val steps = c.substring(2..<c.length - 2).toInt(16)
@@ -18,8 +18,8 @@ class Day18(context: Context) : Day by context {
     fun determinant(a: Point, b: Point) = a.x.toLong() * b.y - a.y.toLong() * b.x
 
     fun List<Pair<Direction, Int>>.dig(): Long {
-        val points = scan(ORIGIN) { position, (direction, steps) -> position + direction * steps }
-        val area = points.zipWithNext().sumOf { (a, b) -> determinant(a, b) }
+        val points = scan(ORIGIN) { position, [direction, steps] -> position + direction * steps }
+        val area = points.zipWithNext().sumOf { [a, b] -> determinant(a, b) }
         val perimeter = sumOf { it.second }
         return area.absoluteValue / 2 + perimeter / 2 + 1
     }

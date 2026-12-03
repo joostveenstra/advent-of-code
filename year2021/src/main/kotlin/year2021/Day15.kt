@@ -13,7 +13,7 @@ class Day15(context: Context) : Day by context {
         val queue = priorityQueueOf(start to 0) { it.second }
         val seen = asMutableBooleanGrid()
 
-        queue.drain { (position, risk) ->
+        queue.drain { [position, risk] ->
             if (position == end) return risk
             position.cardinal().forEach { next ->
                 if (!seen[next]) {

@@ -66,9 +66,9 @@ class Day18(context: Context) : Day by context {
             if (cpu.received == cpu.input.size) cpu.copy(running = false)
             else cpu.write(register, cpu.input[cpu.received]).copy(received = cpu.received + 1)
 
-        fun Pair<Cpu, Cpu>.next() = let { (a, b) -> a.copy(input = b.output).execute() to b.copy(input = a.output).execute() }
+        fun Pair<Cpu, Cpu>.next() = let { [a, b] -> a.copy(input = b.output).execute() to b.copy(input = a.output).execute() }
 
         val initial = Cpu(program, ::rcv, mutableMapOf("p" to 0)) to Cpu(program, ::rcv, mutableMapOf("p" to 1))
-        return generateSequence(initial) { it.next() }.dropWhile { (a, b) -> a.running || b.running }.first().second.output.size
+        return generateSequence(initial) { it.next() }.dropWhile { [a, b] -> a.running || b.running }.first().second.output.size
     }
 }

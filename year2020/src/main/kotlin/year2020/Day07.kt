@@ -8,9 +8,9 @@ class Day07(context: Context) : Day by context {
 
     val bags = lines.associate { l ->
         val tokens = l.split(" ").windowed(4, 4, false)
-        val (first, second) = tokens.first()
+        val [first, second] = tokens.first()
         val key = first + second
-        val rules = tokens.drop(1).map { (amount, first, second) -> Rule(amount.toInt(), first + second) }
+        val rules = tokens.drop(1).map { [amount, first, second] -> Rule(amount.toInt(), first + second) }
         key to rules
     }
 

@@ -6,7 +6,7 @@ import util.allInts
 
 class Day04(context: Context) : Day by context {
     val cards = lines.map { line ->
-        val (winning, yours) = line.split(':').last().split('|').map { it.allInts().toSet() }
+        val [winning, yours] = line.split(':').last().split('|').map { it.allInts().toSet() }
         yours.count { it in winning }
     }
 

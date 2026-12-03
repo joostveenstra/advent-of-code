@@ -16,7 +16,7 @@ class Day14(context: Context) : Day by context {
 
     val seconds = if (isExample) 1000 else 2503
     val reindeer = lines.map { line ->
-        line.allInts().toList().let { (speed, fly, rest) -> Reindeer(speed, fly, rest) }
+        line.allInts().toList().let { [speed, fly, rest] -> Reindeer(speed, fly, rest) }
     }
 
     fun part1() = reindeer.maxOf { it.distance(seconds) }

@@ -6,7 +6,7 @@ import util.size
 
 class Day20(context: Context) : Day by context {
     val ranges = lines.map {
-        it.split('-').let { (first, last) -> first.toUInt()..last.toUInt() }
+        it.split('-').let { [first, last] -> first.toUInt()..last.toUInt() }
     }
 
     infix fun UIntRange.subtract(other: UIntRange) = when {

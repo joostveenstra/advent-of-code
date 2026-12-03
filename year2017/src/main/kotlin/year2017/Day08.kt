@@ -10,7 +10,7 @@ class Day08(context: Context) : Day by context {
 
     val end = lines.map { it.split(' ') }.fold(State(mapOf(), 0)) { state, instruction ->
         val (registers, max) = state
-        val (register, operation, amount, _, from, condition, value) = instruction
+        val [register, operation, amount, _, from, condition, value] = instruction
         val lhs = registers.getOrDefault(from, 0)
         val rhs = value.toInt()
         val execute = when (condition) {

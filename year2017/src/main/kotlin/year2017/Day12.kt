@@ -7,7 +7,7 @@ import util.allInts
 class Day12(context: Context) : Day by context {
     val cliques = lines.map { it.allInts().toList() }
         .fold(listOf<List<Int>>()) { groups, direct ->
-            val (other, linked) = groups.partition { group -> direct.none { it in group } }
+            val [other, linked] = groups.partition { group -> direct.none { it in group } }
             other + listOf(linked.flatten() + direct)
         }
 

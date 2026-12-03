@@ -34,7 +34,7 @@ class Day09(context: Context) : Day by context {
         }
 
         files.indices.reversed().sumOf { id ->
-            val (position, size) = files[id]
+            val [position, size] = files[id]
             val available = (size..<free.size).minBy { free[it].peek() ?: position }
             val next = free[available].peek() ?: position
             val start = if (next < position) {

@@ -5,14 +5,14 @@ import framework.Day
 
 class Day12(context: Context) : Day by context {
     fun String.toRows(multiplier: Int) = lines().map { line ->
-        line.split(' ').let { (left, right) ->
+        line.split(' ').let { [left, right] ->
             val springs = List(multiplier) { left }.joinToString("?")
             val sizes = List(multiplier) { right }.joinToString(",")
             springs to sizes.split(',').map { it.toInt() }
         }
     }
 
-    fun Pair<String, List<Int>>.arrangements() = let { (springs, sizes) ->
+    fun Pair<String, List<Int>>.arrangements() = let { [springs, sizes] ->
         val cache = mutableMapOf<Triple<String, List<Int>, Int>, Long>()
         fun arrangements(springs: String, sizes: List<Int>, done: Int = 0): Long = cache.getOrPut(Triple(springs, sizes, done)) {
             when {

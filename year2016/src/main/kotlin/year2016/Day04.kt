@@ -9,7 +9,7 @@ class Day04(context: Context) : Day by context {
 
     val rooms = lines.map { line ->
         line.match("""([\w\-]+)-(\d+)\[(\w{5})]""".toRegex())
-            ?.let { (name, id, checksum) -> Room(name, id.toInt(), checksum) }
+            ?.let { [name, id, checksum] -> Room(name, id.toInt(), checksum) }
             ?: throw IllegalArgumentException("$line is not a valid room")
     }
 

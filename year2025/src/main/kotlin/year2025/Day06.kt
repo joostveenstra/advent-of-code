@@ -14,7 +14,7 @@ class Day06(context: Context) : Day by context {
         else -> Long::times
     }
 
-    fun List<List<Long>>.solve() = zip(operators).sumOf { (numbers, op) -> numbers.reduce(op) }
+    fun List<List<Long>>.solve() = zip(operators).sumOf { [numbers, op] -> numbers.reduce(op) }
     
     fun part1() = lines.dropLast(1).map { it.allLongs().toList() }
         .transpose()

@@ -11,7 +11,7 @@ class Day01(context: Context) : Day by context {
     val moves = input.split(", ").map { it.first() to it.drop(1).toInt() }
     val path = moves.walk()
 
-    fun List<Pair<Char, Int>>.walk() = scan(initial) { (positions, direction), (turn, steps) ->
+    fun List<Pair<Char, Int>>.walk() = scan(initial) { (positions, direction), [turn, steps] ->
         val nextDirection = if (turn == 'L') direction.turnLeft() else direction.turnRight()
         val nextPositions = (1..steps).map { positions.last() + nextDirection * it }
         State(nextPositions, nextDirection)

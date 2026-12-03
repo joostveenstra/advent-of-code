@@ -5,7 +5,7 @@ import framework.Day
 import util.*
 
 class Day05(context: Context) : Day by context {
-    val vents = input.allInts().chunked(4).map { (a, b, c, d) -> Point(a, b)..Point(c, d) }.toList()
+    val vents = input.allInts().chunked(4).map { [a, b, c, d] -> Point(a, b)..Point(c, d) }.toList()
 
     fun List<Line>.overlapping() = flatMap { it.allPoints() }.frequencies().count { it.value > 1 }
 

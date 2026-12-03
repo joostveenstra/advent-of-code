@@ -12,11 +12,11 @@ class Day10(context: Context) : Day by context {
     fun String.findMessage(): Pair<String, Int> {
         val target = if (lines().size == 31) 64L else 550L
         var points = lines().map { line ->
-            val (x, y, dx, dy) = line.allIntsSigned().toList()
+            val [x, y, dx, dy] = line.allIntsSigned().toList()
             PointOfLight(x, y, dx, dy)
         }
         var area = target
-        var (left, right, top, bottom, time) = arrayOf(0, 0, 0, 0, 0)
+        var [left, right, top, bottom, time] = arrayOf(0, 0, 0, 0, 0)
 
         while (area >= target) {
             points = points.map { it.next() }

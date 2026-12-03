@@ -20,13 +20,13 @@ class Day17(context: Context) : Day by context {
         val stack = dequeOf(start to "")
         val paths = mutableListOf<String>()
 
-        stack.drain { (chamber, path) ->
+        stack.drain { [chamber, path] ->
             if (chamber == goal) paths.add(path)
             else directions.asSequence()
                 .zip((passcode + path).toMd5().asSequence())
-                .filter { (_, char) -> char > 'a' }
-                .map { (direction, _) -> chamber + direction.second to path + direction.first }
-                .filter { (position, _) -> position.isValid() }
+                .filter { [_, char] -> char > 'a' }
+                .map { [direction, _] -> chamber + direction.second to path + direction.first }
+                .filter { [position, _] -> position.isValid() }
                 .forEach { next -> stack.push(next) }
         }
 

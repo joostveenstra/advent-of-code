@@ -25,7 +25,7 @@ class Day11(context: Context) : Day by context {
 
     val monkeys = lines.chunked(7).map { chunk ->
         val items = chunk[1].allInts().map { it.toLong() }.toPersistentList()
-        val operation: (Long) -> Long = chunk[2].split(' ').takeLast(2).let { (operator, value) ->
+        val operation: (Long) -> Long = chunk[2].split(' ').takeLast(2).let { [operator, value] ->
             when {
                 value == "old" -> { x -> x * x }
                 operator == "*" -> { x -> x * value.toLong() }
@@ -46,7 +46,7 @@ class Day11(context: Context) : Day by context {
         reduceItem: (Long) -> Long
     ): PersistentList<Monkey> = indices.fold(this) { monkeys, current ->
         val (items, operation, test, ifTrue, ifFalse) = monkeys[current]
-        val (pass, fail) = items.map(operation).map(reduceItem).partition { it % test == 0L }
+        val [pass, fail] = items.map(operation).map(reduceItem).partition { it % test == 0L }
         monkeys
             .replacingAt(current, monkeys[current].endRound())
             .replacingAt(ifTrue, monkeys[ifTrue].accept(pass))

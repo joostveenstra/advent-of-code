@@ -8,7 +8,7 @@ class Day18(context: Context) : Day by context {
     val time = if (isExample) 12 else 1024
     val size = if (isExample) 7 else 71
     val grid = mutableGrid(size, size) { Int.MAX_VALUE }
-    val bytes = input.allInts().chunked(2).map { (x, y) -> Point(x, y) }.toList()
+    val bytes = input.allInts().chunked(2).map { [x, y] -> Point(x, y) }.toList()
         .also { bytes ->
             bytes.forEachIndexed { i, b -> grid[b] = i + 1 }
         }
@@ -19,7 +19,7 @@ class Day18(context: Context) : Day by context {
         val queue = dequeOf(start to 0)
         val seen = asMutableBooleanGrid().also { it.enable(start) }
 
-        queue.drain { (position, cost) ->
+        queue.drain { [position, cost] ->
             if (position == end) return cost
             position.cardinal().filter { time < this[it] && !seen[it] }.forEach { next ->
                 queue.add(next to cost + 1)

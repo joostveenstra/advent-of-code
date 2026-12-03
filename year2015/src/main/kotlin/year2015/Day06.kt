@@ -10,7 +10,7 @@ class Day06(context: Context) : Day by context {
 
         forEach { line ->
             val instruction = algorithm(line)
-            val (x1, y1, x2, y2) = line.allInts().toList()
+            val [x1, y1, x2, y2] = line.allInts().toList()
             for (x in x1..x2) for (y in y1..y2) grid[y][x] = instruction(grid[y][x])
         }
 

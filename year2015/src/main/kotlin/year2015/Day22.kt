@@ -23,7 +23,7 @@ class Day22(context: Context) : Day by context {
     )
 
     fun String.fight(hard: Boolean): Int {
-        val (hp, damage) = lines().map { line -> line.filter { it.isDigit() }.toInt() }
+        val [hp, damage] = lines().map { line -> line.filter { it.isDigit() }.toInt() }
         val initial = State(50, 500, 0, 0, hp, damage, mapOf(), false)
         val queue = priorityQueueOf(initial) { it.spent }
         val seen = mutableSetOf(initial)
@@ -36,7 +36,7 @@ class Day22(context: Context) : Day by context {
             Recharge -> copy(mana = mana + 101)
         }
 
-        fun State.applyEffects(): State = active.entries.fold(copy(armor = 0)) { state, (spell, duration) ->
+        fun State.applyEffects(): State = active.entries.fold(copy(armor = 0)) { state, [spell, duration] ->
             val next = state.effect(spell)
             if (duration == 1) next.copy(active = state.active - spell)
             else next.copy(active = state.active + (spell to duration - 1))

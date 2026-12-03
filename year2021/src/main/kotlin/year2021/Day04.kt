@@ -9,8 +9,8 @@ class Day04(context: Context) : Day by context {
 
     val chunks = input.split(EMPTY_LINE).map { it.allInts().toList() }
     val numbers = chunks.first().withIndex()
-    val numberToTurn = numbers.associate { (i, n) -> n to i }
-    val turnToNumber = numbers.associate { (i, n) -> i to n }
+    val numberToTurn = numbers.associate { [i, n] -> n to i }
+    val turnToNumber = numbers.associate { [i, n] -> i to n }
     val boards = chunks.drop(1).map { b ->
         with(Grid(5, 5, b)) {
             val turn = (rowsValues + columnsValues).minOf { it.maxOf(numberToTurn::getValue) }

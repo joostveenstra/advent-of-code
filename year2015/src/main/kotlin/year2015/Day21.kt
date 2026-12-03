@@ -39,7 +39,7 @@ class Day21(context: Context) : Day by context {
         Item(20, 0, 1),
         Item(40, 0, 2),
         Item(80, 0, 3)
-    ).pairs().map { (a, b) -> a + b }
+    ).pairs().map { [a, b] -> a + b }
 
     val equipment = buildList { for (weapon in weapons) for (armor in armors) for (pairOfRings in rings) add(weapon + armor + pairOfRings) }
 

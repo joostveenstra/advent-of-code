@@ -14,12 +14,12 @@ class Day06(context: Context) : Day by context {
     }
 
     fun part1() = run {
-        val races = lines.let { (time, record) -> (time.allLongs() zip record.allLongs()).toList() }
-        races.productOf { (time, record) -> race(time, record) }
+        val races = lines.let { [time, record] -> (time.allLongs() zip record.allLongs()).toList() }
+        races.productOf { [time, record] -> race(time, record) }
     }
 
     fun part2() = run {
-        val (time, record) = lines.map { line -> line.filter { it.isDigit() }.toLong() }
+        val [time, record] = lines.map { line -> line.filter { it.isDigit() }.toLong() }
         race(time, record)
     }
 }

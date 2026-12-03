@@ -11,7 +11,7 @@ class Day19(context: Context) : Day by context {
             return when (val value = get(nextPosition)) {
                 ' ' -> path.joinToString("") to steps
                 '+' -> {
-                    val (first, second) = if (direction.isHorizontal) vertical else horizontal
+                    val [first, second] = if (direction.isHorizontal) vertical else horizontal
                     val nextDirection = if (get(nextPosition + first) != ' ') first else second
                     next(nextPosition, nextDirection, path, steps + 1)
                 }

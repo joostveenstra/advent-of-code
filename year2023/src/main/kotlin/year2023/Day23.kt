@@ -16,7 +16,7 @@ class Day23(context: Context) : Day by context {
             if (position == end) distance
             else {
                 visited[position] = true
-                val max = position.neighbours().filterNot { (p) -> visited[p] }.maxOfOrNull { (next, weight) ->
+                val max = position.neighbours().filterNot { [p] -> visited[p] }.maxOfOrNull { [next, weight] ->
                     find(next, distance + weight)
                 }
                 visited[position] = false
@@ -34,7 +34,7 @@ class Day23(context: Context) : Day by context {
             end to mutableListOf()
         )
 
-        entries.forEach { (point, char) ->
+        entries.forEach { [point, char] ->
             if (char == '.' && neighbours(point).size > 2) {
                 junctions[point] = mutableListOf()
             }
@@ -44,7 +44,7 @@ class Day23(context: Context) : Day by context {
             val queue = dequeOf(junction to 0)
             val visited = mutableSetOf(junction)
 
-            queue.drain { (point, distance) ->
+            queue.drain { [point, distance] ->
                 neighbours(point).filter { it !in visited }.forEach { next ->
                     if (next in junctions) {
                         junctions.getValue(junction).add(next to distance + 1)
@@ -61,8 +61,8 @@ class Day23(context: Context) : Day by context {
 
         queue.drain { point ->
             val neighbours = junctions.getValue(point)
-            neighbours.removeAll { (p) -> p in visited }
-            neighbours.filter { (next) -> junctions.getValue(next).size <= 3 }.forEach { (next) ->
+            neighbours.removeAll { [p] -> p in visited }
+            neighbours.filter { [next] -> junctions.getValue(next).size <= 3 }.forEach { [next] ->
                 queue.add(next)
                 visited.add(next)
             }

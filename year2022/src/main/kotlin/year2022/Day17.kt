@@ -33,7 +33,7 @@ class Day17(context: Context) : Day by context {
 
     fun State.next(): State {
         val next = rocks[shapeIndex % rocks.size].move(Point(2, height + 4))
-        val (nextShape, nextJetIndex) = next.fall(grid, jets, jetIndex)
+        val [nextShape, nextJetIndex] = next.fall(grid, jets, jetIndex)
         val nextHeight = maxOf(height, nextShape.maxOf { it.y })
         return State(grid + nextShape, jets, shapeIndex + 1, nextJetIndex, nextHeight)
     }

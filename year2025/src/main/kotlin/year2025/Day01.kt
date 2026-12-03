@@ -22,5 +22,5 @@ class Day01(context: Context) : Day by context {
         }
 
     fun part1() = rotations.scan(start) { dial, n -> dial.rotate(n) }.count { it == 0 }
-    fun part2() = rotations.fold(start to 0) { (dial, password), n -> dial.rotate(n) to password + dial.countZeros(n) }.second
+    fun part2() = rotations.fold(start to 0) { [dial, password], n -> dial.rotate(n) to password + dial.countZeros(n) }.second
 }

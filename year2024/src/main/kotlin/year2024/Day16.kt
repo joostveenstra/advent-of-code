@@ -28,7 +28,7 @@ class Day16(context: Context) : Day by context {
                 Reindeer(position, direction.turnLeft(), score + 1000),
                 Reindeer(position, direction.turnRight(), score + 1000)
             ).forEach { next ->
-                val (nextPosition, nextDirection, nextScore) = next
+                val [nextPosition, nextDirection, nextScore] = next
                 if (this[nextPosition] != '#' && nextScore < (seen[nextPosition to nextDirection] ?: Int.MAX_VALUE)) {
                     forward.add(next)
                     seen[nextPosition to nextDirection] = nextScore
@@ -49,7 +49,7 @@ class Day16(context: Context) : Day by context {
                 Reindeer(position, direction.turnLeft(), score - 1000),
                 Reindeer(position, direction.turnRight(), score - 1000)
             ).forEach { next ->
-                val (nextPosition, nextDirection, nextScore) = next
+                val [nextPosition, nextDirection, nextScore] = next
                 if (nextScore == seen[nextPosition to nextDirection]) {
                     backward.add(next)
                     seen[nextPosition to nextDirection] = Int.MAX_VALUE
@@ -60,6 +60,6 @@ class Day16(context: Context) : Day by context {
         return min to path.size
     }
 
-    fun part1() = paths.let { (lowest) -> lowest }
-    fun part2() = paths.let { (_, tiles) -> tiles }
+    fun part1() = paths.let { [lowest] -> lowest }
+    fun part2() = paths.let { [_, tiles] -> tiles }
 }

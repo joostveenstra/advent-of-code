@@ -8,7 +8,7 @@ class Day15(context: Context) : Day by context {
     data class Disc(val id: Int, val size: Int, val offset: Int)
 
     val discs = lines.map { line ->
-        val (id, size, _, offset) = line.allInts().toList()
+        val [id, size, _, offset] = line.allInts().toList()
         Disc(id, size, offset)
     }
     val expanded = discs + Disc(discs.size + 1, 11, 0)

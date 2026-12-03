@@ -6,7 +6,7 @@ import util.nth
 
 class Day10(context: Context) : Day by context {
     fun next(it: String) = buildString {
-        (it + 'x').fold(0 to it.first()) { (count, current), next ->
+        (it + 'x').fold(0 to it.first()) { [count, current], next ->
             if (current == next) {
                 count + 1 to current
             } else {

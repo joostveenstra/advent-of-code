@@ -41,5 +41,5 @@ class Day06(context: Context) : Day by context {
     }
 
     fun part1() = path.size
-    fun part2() = path.entries.parallelStream().skip(1).filter { (p, d) -> grid.hasCycle(p, d) }.count()
+    fun part2() = path.entries.parallelStream().skip(1).filter { [p, d] -> grid.hasCycle(p, d) }.count()
 }

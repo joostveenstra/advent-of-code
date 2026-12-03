@@ -29,7 +29,7 @@ abstract class Test(init: TestSpecBuilder.() -> Unit) {
                 val context = Context(input, name.startsWith("example"))
                 val day = klass.primaryConstructor?.call(context)
 
-                parts.entries.forEach { (key, values) ->
+                parts.entries.forEach { [key, values] ->
                     val part = functions.getValue(key)
                     values[name]?.let { value ->
                         val result = part.call(day)

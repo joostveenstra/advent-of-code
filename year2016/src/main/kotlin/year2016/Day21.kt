@@ -26,26 +26,26 @@ class Day21(context: Context) : Day by context {
 
     fun part1() = lines.fold("abcdefgh") { password, op ->
         with(password) {
-            op.match(swapPositions)?.let { (x, y) -> swapPositions(x.toInt(), y.toInt()) }
-                ?: op.match(swapLetters)?.let { (a, b) -> swapLetters(a, b) }
-                ?: op.match(rotateLeft)?.let { (steps) -> rotateLeft(steps.toInt()) }
-                ?: op.match(rotateRight)?.let { (steps) -> rotateRight(steps.toInt()) }
-                ?: op.match(rotateByLetter)?.let { (a) -> rotateRightByLetter(a) }
-                ?: op.match(reverse)?.let { (x, y) -> reverse(x.toInt(), y.toInt()) }
-                ?: op.match(move)?.let { (x, y) -> move(x.toInt(), y.toInt()) }
+            op.match(swapPositions)?.let { [x, y] -> swapPositions(x.toInt(), y.toInt()) }
+                ?: op.match(swapLetters)?.let { [a, b] -> swapLetters(a, b) }
+                ?: op.match(rotateLeft)?.let { [steps] -> rotateLeft(steps.toInt()) }
+                ?: op.match(rotateRight)?.let { [steps] -> rotateRight(steps.toInt()) }
+                ?: op.match(rotateByLetter)?.let { [a] -> rotateRightByLetter(a) }
+                ?: op.match(reverse)?.let { [x, y] -> reverse(x.toInt(), y.toInt()) }
+                ?: op.match(move)?.let { [x, y] -> move(x.toInt(), y.toInt()) }
                 ?: throw IllegalArgumentException("$op is not a valid operation")
         }
     }
 
     fun part2() = lines.foldRight("fbgdceah") { op, password ->
         with(password) {
-            op.match(swapPositions)?.let { (x, y) -> swapPositions(x.toInt(), y.toInt()) }
-                ?: op.match(swapLetters)?.let { (a, b) -> swapLetters(a, b) }
-                ?: op.match(rotateLeft)?.let { (steps) -> rotateRight(steps.toInt()) }
-                ?: op.match(rotateRight)?.let { (steps) -> rotateLeft(steps.toInt()) }
-                ?: op.match(rotateByLetter)?.let { (a) -> rotateLeftByLetter(a) }
-                ?: op.match(reverse)?.let { (x, y) -> reverse(x.toInt(), y.toInt()) }
-                ?: op.match(move)?.let { (x, y) -> move(y.toInt(), x.toInt()) }
+            op.match(swapPositions)?.let { [x, y] -> swapPositions(x.toInt(), y.toInt()) }
+                ?: op.match(swapLetters)?.let { [a, b] -> swapLetters(a, b) }
+                ?: op.match(rotateLeft)?.let { [steps] -> rotateRight(steps.toInt()) }
+                ?: op.match(rotateRight)?.let { [steps] -> rotateLeft(steps.toInt()) }
+                ?: op.match(rotateByLetter)?.let { [a] -> rotateLeftByLetter(a) }
+                ?: op.match(reverse)?.let { [x, y] -> reverse(x.toInt(), y.toInt()) }
+                ?: op.match(move)?.let { [x, y] -> move(y.toInt(), x.toInt()) }
                 ?: throw IllegalArgumentException("$op is not a valid operation")
         }
     }

@@ -15,8 +15,8 @@ class Day12(context: Context) : Day by context {
     val strings = "\"(\\w+)\"(.*)".toRegex()
 
     fun String.toJson(): Pair<Json, String> =
-        numbers.matchEntire(this)?.destructured?.let { (number, rest) -> JsonNumber(number.toInt()) to rest }
-            ?: strings.matchEntire(this)?.destructured?.let { (string, rest) -> JsonString(string) to rest }
+        numbers.matchEntire(this)?.destructured?.let { [number, rest] -> JsonNumber(number.toInt()) to rest }
+            ?: strings.matchEntire(this)?.destructured?.let { [string, rest] -> JsonString(string) to rest }
             ?: when (first()) {
                 '[' -> drop(1).toArray(JsonArray(listOf()))
                 '{' -> drop(1).toObject(JsonObject(listOf()))
@@ -24,14 +24,14 @@ class Day12(context: Context) : Day by context {
             }
 
     fun String.toArray(jArray: JsonArray): Pair<Json, String> {
-        val (value, rest) = toJson()
+        val [value, rest] = toJson()
         val next = JsonArray(jArray.values + value)
         return if (rest.startsWith(']')) next to rest.drop(1) else rest.drop(1).toArray(next)
     }
 
     fun String.toObject(jObject: JsonObject): Pair<Json, String> {
-        val (_, rest1) = toJson()
-        val (value, rest) = rest1.drop(1).toJson()
+        val [_, rest1] = toJson()
+        val [value, rest] = rest1.drop(1).toJson()
         val next = JsonObject(jObject.values + value)
         return if (rest.startsWith('}')) next to rest.drop(1) else rest.drop(1).toObject(next)
     }

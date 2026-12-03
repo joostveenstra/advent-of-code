@@ -20,14 +20,14 @@ class Day24(context: Context) : Day by context {
                 }
             }
         }
-        nodes.mapValues { (_, start) -> nodes.mapValues { (_, end) -> grid.findShortestPath(start, end) } }
+        nodes.mapValues { [_, start] -> nodes.mapValues { [_, end] -> grid.findShortestPath(start, end) } }
     }
 
     fun Set<Point>.findShortestPath(start: Point, end: Point): Int {
         val queue = priorityQueueOf(start to 0) { it.second }
         val visited = mutableSetOf(start)
 
-        queue.drain { (point, cost) ->
+        queue.drain { [point, cost] ->
             if (point == end) return cost
             point.cardinal.filter { it in this }.forEach { next ->
                 if (visited.add(next)) {

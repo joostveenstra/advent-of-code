@@ -14,7 +14,7 @@ class Day13(context: Context) : Day by context {
 
     val dots = lines.takeWhile { it.isNotBlank() }.map { it.toPoint() }
     val folds = lines.takeLastWhile { it.isNotBlank() }.map {
-        val (direction, position) = it.split("=")
+        val [direction, position] = it.split("=")
         when (direction.last()) {
             'y' -> Horizontal(position.toInt())
             else -> Vertical(position.toInt())

@@ -7,7 +7,7 @@ import util.*
 class Day03(context: Context) : Day by context {
     val wires = lines.map { l ->
         l.split(',').map { it.first().toDirection() to it.drop(1).toInt() }
-            .scan(listOf(ORIGIN)) { positions, (direction, steps) ->
+            .scan(listOf(ORIGIN)) { positions, [direction, steps] ->
                 (1..steps).map { positions.last() + direction * it }
             }.drop(1).flatten()
     }

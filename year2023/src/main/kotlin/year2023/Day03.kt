@@ -23,12 +23,12 @@ class Day03(context: Context) : Day by context {
     fun Point.adjacent(length: Int): Set<Point> = (x..<x + length).flatMap { x -> Point(x, y).allNeighbours }.toSet()
 
     fun part1() = parts
-        .filter { (start, value) -> start.adjacent(value.length).any { it in symbols } }
+        .filter { [start, value] -> start.adjacent(value.length).any { it in symbols } }
         .values
         .sumOf { it.toInt() }
 
 
-    val adjacent = parts.mapKeys { (k, v) -> k.adjacent(v.length) }
+    val adjacent = parts.mapKeys { [k, v] -> k.adjacent(v.length) }
 
     fun part2() = symbols
         .filterValues { it == '*' }

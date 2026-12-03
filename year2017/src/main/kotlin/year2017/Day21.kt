@@ -20,7 +20,7 @@ class Day21(context: Context) : Day by context {
     }
 
     fun String.toRules() = lines().flatMap { line ->
-        val (pattern, enhanced) = line.split(" => ").map { it.split('/').map(String::toList) }
+        val [pattern, enhanced] = line.split(" => ").map { it.split('/').map(String::toList) }
         pattern.permutations().map { it to enhanced }
     }.toMap()
 

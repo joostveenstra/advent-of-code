@@ -14,7 +14,7 @@ class Day07(context: Context) : Day by context {
     }
 
     fun String.toHands(jokers: Boolean) = lines().map { line ->
-        val (cards, bid) = line.split(' ')
+        val [cards, bid] = line.split(' ')
         Hand(cards.map { it.strength(jokers) }, cards.toType(jokers), bid.toInt())
     }
 
@@ -43,7 +43,7 @@ class Day07(context: Context) : Day by context {
         else -> digitToInt()
     }
 
-    fun List<Hand>.winnings() = sorted().withIndex().sumOf { (index, hand) -> (index + 1) * hand.bid }
+    fun List<Hand>.winnings() = sorted().withIndex().sumOf { [index, hand] -> (index + 1) * hand.bid }
 
     fun part1() = input.toHands(false).winnings()
     fun part2() = input.toHands(true).winnings()

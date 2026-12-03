@@ -9,7 +9,7 @@ class Day21(context: Context) : Day by context {
             fun of(input: String) =
                 if (input.first().isDigit())
                     Number(input.toLong())
-                else input.split(' ').let { (left, op, right) ->
+                else input.split(' ').let { [left, op, right] ->
                     Expression(left, op.first(), right)
                 }
         }
@@ -37,7 +37,7 @@ class Day21(context: Context) : Day by context {
         return answers
     }
 
-    val monkeys = lines.map { it.split(": ") }.associate { (k, v) -> k to Monkey.of(v) }
+    val monkeys = lines.map { it.split(": ") }.associate { [k, v] -> k to Monkey.of(v) }
 
     fun part1() = evaluateAll(monkeys)["root"]
     fun part2(): Long? {

@@ -30,7 +30,7 @@ class Day02(context: Context) : Day by context {
 
     fun part1(): Int = run(12, 2)
     fun part2(): Int {
-        val (verb, noun) = (0..99).permPairs().first { (verb, noun) -> run(verb, noun) == 19690720 }
+        val [verb, noun] = (0..99).permPairs().first { [verb, noun] -> run(verb, noun) == 19690720 }
         return 100 * verb + noun
     }
 }

@@ -20,13 +20,13 @@ class Day16(context: Context) : Day by context {
     )
 
     val aunts = lines.mapIndexed { index, line ->
-        Aunt(index + 1, line.split("[: ,]+".toRegex()).drop(2).chunked(2).associate { (k, v) -> k to v.toInt() })
+        Aunt(index + 1, line.split("[: ,]+".toRegex()).drop(2).chunked(2).associate { [k, v] -> k to v.toInt() })
     }
 
     fun List<Aunt>.findNumberBy(predicate: (Map.Entry<String, Int>) -> Boolean) = first { it.properties.all(predicate) }.number
 
-    fun part1() = aunts.findNumberBy { (k, v) -> footprint[k] == v }
-    fun part2() = aunts.findNumberBy { (k, v) ->
+    fun part1() = aunts.findNumberBy { [k, v] -> footprint[k] == v }
+    fun part2() = aunts.findNumberBy { [k, v] ->
         val value = footprint.getValue(k)
         when (k) {
             "cats", "trees" -> v > value

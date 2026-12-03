@@ -19,6 +19,6 @@ class Day02(context: Context) : Day by context {
                 val suffix = id.substring(column + 1, size)
                 prefix to suffix
             }
-        }.first { !seen.add(it) }.let { (a, b) -> a + b }
+        }.first { !seen.add(it) }.let { [a, b] -> a + b }
     }
 }

@@ -23,7 +23,7 @@ class Day09(context: Context) : Day by context {
 
     val tiles = lines.map { it.toPoint() }
     val edges = (tiles + tiles.first()).zipWithNext { a, b -> Rectangle(a, b) }
-    val rectangles = tiles.pairs().map { (a, b) -> Rectangle(a, b) }.sortedByDescending { it.area }
+    val rectangles = tiles.pairs().map { [a, b] -> Rectangle(a, b) }.sortedByDescending { it.area }
 
     fun Rectangle.redGreen() = inner().let { i -> edges.none { it overlaps i } }
     

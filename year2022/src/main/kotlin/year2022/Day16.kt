@@ -15,11 +15,11 @@ class Day16(context: Context) : Day by context {
     val valves = run {
         val valves = lines.associate { line ->
             line.split("[^A-Z0-9]+".toRegex()).let {
-                val (_, name, flowRate) = it
+                val [_, name, flowRate] = it
                 name to Valve(flowRate.toInt(), it.drop(3))
             }
         }
-        val paths = valves.mapValues { (k, _) -> valves.determineShortestPathsFrom(k) }
+        val paths = valves.mapValues { [k, _] -> valves.determineShortestPathsFrom(k) }
         val valvesToVisit = valves.filterValues { it.flow > 0 }.keys
         Triple(valves, paths, valvesToVisit)
     }
@@ -39,7 +39,7 @@ class Day16(context: Context) : Day by context {
     }
 
     fun determineSubSetsMaxPressure(initialTime: Int): Map<Set<String>, Int> {
-        val (valves, paths, valvesToVisit) = valves
+        val [valves, paths, valvesToVisit] = valves
         val initial = State(valvesToVisit.toPersistentSet(), persistentSetOf(), "AA", initialTime, 0)
         val stack = dequeOf(initial)
         val maxPressure = mutableMapOf<Set<String>, Int>().withDefault { 0 }
@@ -62,8 +62,8 @@ class Day16(context: Context) : Day by context {
     fun part2(): Int {
         val subSetsMax = determineSubSetsMaxPressure(26)
         val disjoint = buildList {
-            for ((you, youPressure) in subSetsMax)
-                for ((elephant, elephantPressure) in subSetsMax)
+            for ([you, youPressure] in subSetsMax)
+                for ([elephant, elephantPressure] in subSetsMax)
                     if ((you intersect elephant).isEmpty())
                         add(youPressure + elephantPressure)
         }

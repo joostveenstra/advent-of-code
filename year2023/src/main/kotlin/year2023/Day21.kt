@@ -13,7 +13,7 @@ class Day21(context: Context) : Day by context {
         val queue = dequeOf(start to 0)
         val seen = mutableMapOf(start to 0)
 
-        queue.drain { (position, steps) ->
+        queue.drain { [position, steps] ->
             if (steps <= max) {
                 val nextSteps = steps + 1
                 position.cardinal().filter { it !in seen && get(it) != '#' }.forEach { next ->

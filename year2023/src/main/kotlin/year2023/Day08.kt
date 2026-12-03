@@ -10,13 +10,13 @@ class Day08(context: Context) : Day by context {
 
     val moves = lines.first()
     val nodes = lines.drop(2).associate { line ->
-        line.findAll("\\w+".toRegex()).map { it.value }.toList().let { (key, left, right) ->
+        line.findAll("\\w+".toRegex()).map { it.value }.toList().let { [key, left, right] ->
             key to Node(left, right)
         }
     }
 
     fun stepsToEscape(moves: String, nodes: Map<String, Node>, start: String) =
-        generateSequence(start to 0) { (current, steps) ->
+        generateSequence(start to 0) { [current, steps] ->
             val move = moves[steps % moves.length]
             val node = nodes.getValue(current)
             val next = when (move) {
@@ -24,7 +24,7 @@ class Day08(context: Context) : Day by context {
                 else -> node.right
             }
             next to steps + 1
-        }.dropWhile { (current) -> !current.endsWith('Z') }.first().let { (_, steps) -> steps }.toLong()
+        }.dropWhile { [current] -> !current.endsWith('Z') }.first().let { [_, steps] -> steps }.toLong()
 
     fun part1() = stepsToEscape(moves, nodes, "AAA")
     fun part2() = nodes.keys

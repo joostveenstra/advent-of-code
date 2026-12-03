@@ -32,7 +32,7 @@ class Day20(context: Context) : Day by context {
     data class State(val source: String, val destination: String, val pulse: Boolean)
 
     fun List<String>.toModules() = map { line ->
-        line.split(" -> ").let { (a, b) ->
+        line.split(" -> ").let { [a, b] ->
             val name = a.drop(1)
             val outputs = b.split(", ")
             when (a.first()) {
@@ -59,7 +59,7 @@ class Day20(context: Context) : Day by context {
             if (isEmpty()) Triple(low, high, cycles)
             else {
                 val next = flatMap { it.next() }
-                val nextCycles = next.filter { !it.pulse && it.destination in parents }.fold(cycles) { acc, (_, destination) ->
+                val nextCycles = next.filter { !it.pulse && it.destination in parents }.fold(cycles) { acc, [_, destination] ->
                     acc + (destination to (acc[destination]?.let { pressed - it } ?: pressed))
                 }
                 next.propagate(low + next.count { !it.pulse }, high + next.count { it.pulse }, nextCycles)
@@ -70,8 +70,8 @@ class Day20(context: Context) : Day by context {
     }
 
     fun part1() = lines.toModules().let { modules ->
-        val (low, high) = (1..1000).fold(0L to 0L) { (low, high), _ ->
-            pressButton(modules).let { (l, h) -> low + l to high + h }
+        val [low, high] = (1..1000).fold(0L to 0L) { [low, high], _ ->
+            pressButton(modules).let { [l, h] -> low + l to high + h }
         }
         low * high
     }
@@ -82,7 +82,7 @@ class Day20(context: Context) : Day by context {
         tailrec fun minimize(pressed: Long = 1L, cycles: Map<String, Long> = mapOf()): Long =
             if (cycles.size == parents.size) cycles.values.reduce(Long::lcm)
             else {
-                val (_, _, nextCycles) = pressButton(modules, parents, pressed, cycles)
+                val [_, _, nextCycles] = pressButton(modules, parents, pressed, cycles)
                 minimize(pressed + 1, nextCycles)
             }
 

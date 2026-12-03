@@ -6,9 +6,9 @@ import framework.Day
 class Day02(context: Context) : Day by context {
     data class Sub(val position: Int, val depth: Int, val aim: Int = 0)
 
-    val moves = lines.map { it.split(" ").let { (command, amount) -> command to amount.toInt() } }
+    val moves = lines.map { it.split(" ").let { [command, amount] -> command to amount.toInt() } }
 
-    fun part1() = moves.fold(Sub(0, 0)) { (position, depth), (command, amount) ->
+    fun part1() = moves.fold(Sub(0, 0)) { (position, depth), [command, amount] ->
         when (command) {
             "up" -> Sub(position, depth - amount)
             "down" -> Sub(position, depth + amount)
@@ -16,7 +16,7 @@ class Day02(context: Context) : Day by context {
         }
     }.let { it.position * it.depth }
 
-    fun part2() = moves.fold(Sub(0, 0, 0)) { (position, depth, aim), (command, amount) ->
+    fun part2() = moves.fold(Sub(0, 0, 0)) { (position, depth, aim), [command, amount] ->
         when (command) {
             "up" -> Sub(position, depth, aim - amount)
             "down" -> Sub(position, depth, aim + amount)

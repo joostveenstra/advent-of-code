@@ -39,7 +39,7 @@ class Day25(context: Context) : Day by context {
         }
 
     fun part1(): Int {
-        val (start, total, rules) = parse(input)
+        val [start, total, rules] = parse(input)
         return checksum(rules, mutableSetOf(), 0, start, total)
     }
 }

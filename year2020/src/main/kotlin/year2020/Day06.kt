@@ -10,6 +10,6 @@ class Day06(context: Context) : Day by context {
         group.lines().let { it.joinToString("") to it.size }
     }
 
-    fun part1() = groups.sumOf { (g) -> g.toSet().size }
-    fun part2() = groups.sumOf { (g, size) -> g.frequencies().count { it.value == size } }
+    fun part1() = groups.sumOf { [g] -> g.toSet().size }
+    fun part2() = groups.sumOf { [g, size] -> g.frequencies().count { it.value == size } }
 }

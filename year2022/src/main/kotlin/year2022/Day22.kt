@@ -34,10 +34,10 @@ class Day22(context: Context) : Day by context {
     fun part1(): Int {
         val rows = tiles.keys.groupBy { it.y }
         val cols = tiles.keys.groupBy { it.x }
-        val minX = rows.mapValues { (_, row) -> row.minOf { it.x } }
-        val maxX = rows.mapValues { (_, row) -> row.maxOf { it.x } }
-        val minY = cols.mapValues { (_, col) -> col.minOf { it.y } }
-        val maxY = cols.mapValues { (_, col) -> col.maxOf { it.y } }
+        val minX = rows.mapValues { [_, row] -> row.minOf { it.x } }
+        val maxX = rows.mapValues { [_, row] -> row.maxOf { it.x } }
+        val minY = cols.mapValues { [_, col] -> col.minOf { it.y } }
+        val maxY = cols.mapValues { [_, col] -> col.maxOf { it.y } }
 
         val initial = State(Point(minX.getValue(0), 0), RIGHT)
 
@@ -83,7 +83,7 @@ class Day22(context: Context) : Day by context {
         val visited = mutableSetOf(topLeft)
         val points = mutableMapOf<Vector, Info>()
 
-        blocks.drain { (offset, i, j, k) ->
+        blocks.drain { [offset, i, j, k] ->
             for (x in 0..<blockSize) for (y in 0..<blockSize) {
                 val key = (i * (2 * x - scaleIJ)) + (j * (2 * y - scaleIJ)) + (k * -scaleK)
                 points[key] = Info(offset + Point(x, y), i, j, k)

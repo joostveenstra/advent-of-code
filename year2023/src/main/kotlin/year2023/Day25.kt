@@ -10,7 +10,7 @@ class Day25(context: Context) : Day by context {
     
     val graph = buildMap {
         lines.forEach { line ->
-            val (key, remaining) = line.split(": ")
+            val [key, remaining] = line.split(": ")
             val neighbours = remaining.split(' ')
             val node = getOrPut(key) { mutableSetOf() }
             neighbours.forEach { n ->
@@ -44,11 +44,11 @@ class Day25(context: Context) : Day by context {
             val queue = dequeOf(start to 0)
             val seen = mutableSetOf(start)
 
-            queue.drain { (node, head) ->
+            queue.drain { [node, head] ->
                 if (node == end) {
                     tailrec fun reverse(index: Int) {
                         if (index != 0) {
-                            val (edge, previous) = path[index]
+                            val [edge, previous] = path[index]
                             used.add(edge)
                             reverse(previous)
                         }

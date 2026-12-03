@@ -35,6 +35,6 @@ class Day10(context: Context) : Day by context {
         return step(start, direction, 0, 1)
     }
 
-    fun part1() = path.let { (steps) -> steps / 2 }
-    fun part2() = path.let { (steps, area) -> area - steps / 2 + 1 }
+    fun part1() = path.let { [steps] -> steps / 2 }
+    fun part2() = path.let { [steps, area] -> area - steps / 2 + 1 }
 }

@@ -13,7 +13,7 @@ class Day08(context: Context) : Day by context {
 
     fun countAntiNodes(antiNodes: (Point, Point) -> Sequence<Point>) = with(grid.asMutableIntGrid()) {
         antennas.forEach { frequency ->
-            frequency.permPairs().forEach { (a, b) ->
+            frequency.permPairs().forEach { [a, b] ->
                 antiNodes(b, b - a).forEach { this[it] = 1 }
             }
         }

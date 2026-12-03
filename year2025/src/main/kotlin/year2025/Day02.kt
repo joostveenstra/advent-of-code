@@ -11,14 +11,14 @@ class Day02(context: Context) : Day by context {
     val overlap = listOf(6 to 1, 10 to 1)
     val ranges = input.allLongs().chunked(2).toList()
 
-    fun List<Pair<Int, Int>>.sumInvalid() = sumOf { (digits, size) ->
+    fun List<Pair<Int, Int>>.sumInvalid() = sumOf { [digits, size] ->
         val digitsPower = 10L.pow(digits)
         val sizePower = 10L.pow(size)
         val step = (digitsPower - 1) / (sizePower - 1)
         val start = step * (sizePower / 10)
         val end = step * (sizePower - 1)
 
-        ranges.sumOf { (from, to) ->
+        ranges.sumOf { [from, to] ->
             val firstMultiple = ((from - 1) / step + 1) * step
             val lower = maxOf(firstMultiple, start)
             val upper = minOf(to, end)

@@ -7,7 +7,7 @@ class Day03(context: Context) : Day by context {
     val banks = lines.map { it.map(Char::digitToInt) }
 
     fun joltage(digits: Int) = banks.sumOf { bank ->
-        (digits downTo 1).fold(0L to 0) { (joltage, start), digit ->
+        (digits downTo 1).fold(0L to 0) { [joltage, start], digit ->
             val end = bank.size - digit
             val i = (start..end).maxBy { bank[it] }
             val max = bank[i]

@@ -10,7 +10,7 @@ import util.*
 class Day22(context: Context) : Day by context {
     val end = ORIGIN
     val grid = lines.drop(2).associate { line ->
-        val (x, y, _, used, avail) = line.allInts().toList()
+        val [x, y, _, used, avail] = line.allInts().toList()
         Point(x, y) to Node(used, avail)
     }
 
@@ -48,12 +48,12 @@ class Day22(context: Context) : Day by context {
 
     fun Map<Point, Node>.minimizeSteps(): Int {
         val goal = Point(keys.maxOf { it.x }, 0)
-        val empty = entries.first { (_, v) -> v.used == 0 }.key
+        val empty = entries.first { [_, v] -> v.used == 0 }.key
         val initial = State(toPersistentHashMap(), goal, empty)
         val queue = priorityQueueOf(initial to 0) { it.second }
         val cost = mutableMapOf(initial to 0)
 
-        queue.drain { (state) ->
+        queue.drain { [state] ->
             if (state.isEnd()) return cost.getValue(state)
             val nextCost = cost.getValue(state) + 1
             state.next().forEach { next ->
@@ -68,6 +68,6 @@ class Day22(context: Context) : Day by context {
         error("This should never happen")
     }
 
-    fun part1() = grid.values.toList().pairs().count { (a, b) -> !a.isEmpty() && b accepts a || !b.isEmpty() && a accepts b }
+    fun part1() = grid.values.toList().pairs().count { [a, b] -> !a.isEmpty() && b accepts a || !b.isEmpty() && a accepts b }
     fun part2() = grid.minimizeSteps()
 }

@@ -6,7 +6,7 @@ import util.Point
 import util.allInts
 
 class Day25(context: Context) : Day by context {
-    val position = input.allInts().toList().let { (y, x) -> Point(x, y) }
+    val position = input.allInts().toList().let { [y, x] -> Point(x, y) }
 
     fun Point.diagonalIndex(): Int {
         val n = x + y - 2

@@ -6,7 +6,7 @@ import util.frequencies
 
 class Day08(context: Context) : Day by context {
     val displays = lines.map { l ->
-        val (patterns, output) = l.split(" | ")
+        val [patterns, output] = l.split(" | ")
         val freq = patterns.frequencies()
         output.split(' ').map { it.sumOf(freq::getValue).toDigit() }
     }
@@ -26,5 +26,5 @@ class Day08(context: Context) : Day by context {
     }
 
     fun part1() = displays.flatten().count { it in setOf(1, 4, 7, 8) }
-    fun part2() = displays.sumOf { (a, b, c, d) -> 1000 * a + 100 * b + 10 * c + d }
+    fun part2() = displays.sumOf { [a, b, c, d] -> 1000 * a + 100 * b + 10 * c + d }
 }

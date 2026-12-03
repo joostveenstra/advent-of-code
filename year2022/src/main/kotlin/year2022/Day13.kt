@@ -25,13 +25,13 @@ class Day13(context: Context) : Day by context {
     val packets = lines.filter { it.isNotEmpty() }.map { Packet(it.replace("10", "A")) }
 
     fun part1() = packets.chunked(2).withIndex()
-        .filter { (_, pair) -> pair.first() < pair.last() }
+        .filter { [_, pair] -> pair.first() < pair.last() }
         .sumOf { it.index + 1 }
 
     fun part2(): Int {
         val dividerPackets = listOf("[[2]]", "[[6]]").map(::Packet)
         return (packets + dividerPackets).sorted().withIndex()
-            .filter { (_, p) -> p in dividerPackets }
+            .filter { [_, p] -> p in dividerPackets }
             .productOf { it.index + 1 }
     }
 }

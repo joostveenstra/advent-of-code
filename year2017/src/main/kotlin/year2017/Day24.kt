@@ -10,7 +10,7 @@ class Day24(context: Context) : Day by context {
     }
 
     val components = lines.map { line ->
-        val (a, b) = line.split('/').map { it.toInt() }
+        val [a, b] = line.split('/').map { it.toInt() }
         Component(a, b, a + b)
     }.toSet()
 

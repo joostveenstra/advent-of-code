@@ -41,7 +41,7 @@ inline fun <T> Iterable<T>.productOf(selector: (T) -> Long): Long {
 }
 
 inline fun <T> Iterable<T>.findIndexOf(selector: (T) -> Boolean): Int? {
-    for ((i, element) in iterator().withIndex()) if (selector(element)) return i
+    for ([i, element] in iterator().withIndex()) if (selector(element)) return i
     return null
 }
 
@@ -152,7 +152,7 @@ inline fun <T : Any> T.patternRepeating(total: Long, next: (T) -> T): T {
             val start = seen.getValue(current)
             val steps = i - start
             val target = start + (total - start) % steps
-            return seen.entries.first { (_, i) -> i == target }.key
+            return seen.entries.first { [_, i] -> i == target }.key
         }
 
         seen[current] = i

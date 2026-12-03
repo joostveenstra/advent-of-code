@@ -7,7 +7,7 @@ class Day02(context: Context) : Day by context {
     data class Rule(val range: IntRange, val letter: Char, val password: String)
 
     val rules = lines.map { l ->
-        val (min, max, letter, password) = l.split('-', ' ')
+        val [min, max, letter, password] = l.split('-', ' ')
         Rule(min.toInt()..max.toInt(), letter.first(), password)
     }
 

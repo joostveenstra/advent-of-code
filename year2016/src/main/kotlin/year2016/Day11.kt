@@ -53,7 +53,7 @@ class Day11(context: Context) : Day by context {
         val queue = priorityQueueOf(initial to 0) { it.second }
         val visited = mutableSetOf(initial)
 
-        queue.drain { (current, cost) ->
+        queue.drain { [current, cost] ->
             if (current.isEnd(total)) return cost
             current.next().forEach { next ->
                 if (visited.add(next)) queue.add(next to cost + 1)

@@ -15,9 +15,9 @@ class Day14(context: Context) : Day by context {
     fun String.toMd5Stretched() = generateSequence(toMd5()) { it.toMd5() }.nth(2016)
 
     fun isValid(window: IndexedValue<List<String>>) =
-        window.value.first().find(three)?.let { (t) ->
+        window.value.first().find(three)?.let { [t] ->
             window.value.drop(1).any {
-                it.find(five)?.let { (f) -> t == f } ?: false
+                it.find(five)?.let { [f] -> t == f } ?: false
             }
         } ?: false
 

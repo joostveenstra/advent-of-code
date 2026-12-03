@@ -8,7 +8,7 @@ import util.toPair
 class Day13(context: Context) : Day by context {
     val firewall = lines.map { it.allInts().toList().toPair() }
 
-    private fun List<Pair<Int, Int>>.severity(delay: Int) = mapNotNull { (depth, range) ->
+    private fun List<Pair<Int, Int>>.severity(delay: Int) = mapNotNull { [depth, range] ->
         val caught = (depth + delay) % (2 * (range - 1)) == 0
         if (caught) depth * range else null
     }
