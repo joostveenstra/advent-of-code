@@ -9,7 +9,7 @@ class Day04(context: Context) : Day by context {
         (i..<length step size).asSequence().map(::get).filter { it != '?' }.allEqual()
     }
 
-    fun String.instructions() = (1..<length).find { repeated(it) } ?: length
+    fun String.instructions() = (1..<length).find { size -> repeated(size) } ?: length
 
     fun part1() = lines.sumOf { it.instructions() }
     fun part2() = lines.joinToString("").instructions()
