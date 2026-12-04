@@ -5,11 +5,11 @@ import framework.Day
 
 @OptIn(ExperimentalStdlibApi::class)
 class Day04(context: Context) : Day by context {
-    fun String.repeat(size: Int) = (0..<size).all { i ->
+    fun String.repeated(size: Int) = (0..<size).all { i ->
         (i..<length step size).asSequence().map(::get).filter { it != '?' }.allEqual()
     }
 
-    fun String.instructions() = (1..<length).find { repeat(it) } ?: length
+    fun String.instructions() = (1..<length).find { repeated(it) } ?: length
 
     fun part1() = lines.sumOf { it.instructions() }
     fun part2() = lines.joinToString("").instructions()
